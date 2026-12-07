@@ -1,0 +1,537 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Smart Study Platform",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"Smart-Study-Platform-main\\run.bat"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Find Port 8080 Conflict",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"netstat -ano | findstr :8080"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Identify Port 8080 Process",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"tasklist /FI \"PID eq 7656\""
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Identify PID 7656",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"tasklist | findstr 7656"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect Java Process",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"wmic process where \"ProcessId=7656\" get Name,CommandLine"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect Java Command",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-CimInstance Win32_Process -Filter 'ProcessId=7656' | Select-Object ProcessId,Name,CommandLine | Format-List"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Docker Services",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--project-name",
+				"smart-study-platform-main",
+				"--project-directory",
+				"Smart-Study-Platform-main",
+				"--file",
+				"Smart-Study-Platform-main\\docker-compose.yml",
+				"ps"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect Java Executable",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-CimInstance Win32_Process -Filter 'ProcessId=7656' | Select-Object ProcessId,Name,ExecutablePath,ParentProcessId | Format-List"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop Port Conflict and Start Project",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Stop-Process -Id 7656 -Force; Set-Location 'C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main'; .\\start-platform.ps1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start Project on Alternate Port",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Set-Location 'C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main'; .\\start-platform.ps1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Project Startup",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Set-Location 'C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main'; .\\start-platform.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Alternate Gateway Ports",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"netstat -ano | findstr :18081"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start Project on 18081",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Set-Location 'C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main'; .\\start-platform.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Docker Stack",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--project-name",
+				"smart-study-platform-main",
+				"--project-directory",
+				"Smart-Study-Platform-main",
+				"--file",
+				"Smart-Study-Platform-main\\docker-compose.yml",
+				"ps"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Gateway",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"--max-time",
+				"10",
+				"http://localhost:18081/actuator/health"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Frontend HTTP",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"--max-time",
+				"10",
+				"http://localhost"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Project Git Status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"Smart-Study-Platform-main",
+				"status",
+				"--short"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Docker Stack Health",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--project-name",
+				"smart-study-platform-main",
+				"--project-directory",
+				"Smart-Study-Platform-main",
+				"--file",
+				"Smart-Study-Platform-main\\docker-compose.yml",
+				"ps"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Project Verification",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-c",
+				"import sys;sys.path.insert(0,r'Smart-Study-Platform-main');exec(open(r'Smart-Study-Platform-main\\verification\\check_project.py',encoding='utf-8').read())"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Maven Tests",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d Smart-Study-Platform-main && mvn test"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run UI Verification",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d Smart-Study-Platform-main && set SSP_BASE_URL=http://localhost && python frontend\\verification\\check_ui.py"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run API Verification",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d Smart-Study-Platform-main && set SSP_BASE_URL=http://localhost && python verification\\check_project.py"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Nginx Config",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"exec",
+				"smart-study-platform-main-frontend-1",
+				"nginx",
+				"-t"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify API Without Environment",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"verification\\check_project.py"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Get Maven Test Output",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d c:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main && mvn test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Rebuild Frontend Image",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--project-name",
+				"smart-study-platform-main",
+				"--project-directory",
+				"C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main",
+				"--file",
+				"C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main\\docker-compose.yml",
+				"up",
+				"-d",
+				"--build",
+				"--no-deps",
+				"frontend"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify API Absolute Path",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main\\verification\\check_project.py"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Frontend Browser",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"--max-time",
+				"10",
+				"http://localhost"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Read Gateway Logs",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"logs",
+				"--tail",
+				"100",
+				"smart-study-platform-main-api-gateway-1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Read User Logs",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"logs",
+				"--tail",
+				"100",
+				"smart-study-platform-main-user-service-1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Gateway Health Retry",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"--max-time",
+				"10",
+				"http://localhost:18081/actuator/health"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run AI Quiz Test",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d c:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main && mvn -pl services/quiz-service -am -Dtest=AiQuizServiceTest -Dsurefire.failIfNoSpecifiedTests=false test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "API Health Retry",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"--max-time",
+				"30",
+				"-H",
+				"Content-Type: application/json",
+				"-d",
+				"{}",
+				"http://localhost/api/users/register"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Package Quiz Service",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d c:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main && mvn -pl services/quiz-service -am package -DskipTests"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Running Container Health",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--project-name",
+				"smart-study-platform-main",
+				"--project-directory",
+				"C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main",
+				"--file",
+				"C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main\\docker-compose.yml",
+				"ps"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Rebuild and Restart Quiz Service",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--project-name",
+				"smart-study-platform-main",
+				"--project-directory",
+				"C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main",
+				"--file",
+				"C:\\Users\\ankit\\Downloads\\Smart-Study-Platform-main\\Smart-Study-Platform-main\\docker-compose.yml",
+				"up",
+				"-d",
+				"--build",
+				"--no-deps",
+				"quiz-service"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Direct Register Smoke Test",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"--max-time",
+				"60",
+				"-v",
+				"-X",
+				"POST",
+				"http://localhost:18081/api/users/register",
+				"-H",
+				"Content-Type: application/json",
+				"--data-raw",
+				"{\"name\":\"Direct Check\",\"email\":\"direct-check@example.test\",\"password\":\"DirectCheck123!\"}"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Direct Registration Check",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"--max-time",
+				"60",
+				"-X",
+				"POST",
+				"http://localhost:18081/api/users/register",
+				"-H",
+				"Content-Type: application/json",
+				"--data-raw",
+				"{\"name\":\"Direct Check\",\"email\":\"direct-check@example.test\",\"password\":\"DirectCheck123!\"}"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Python Registration Check",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-c",
+				"import json,urllib.request; d=json.dumps({'name':'Python Check','email':'python-check@example.test','password':'PythonCheck123!'}).encode(); r=urllib.request.Request('http://localhost:18081/api/users/register',d,{'Content-Type':'application/json'}); print(urllib.request.urlopen(r,timeout=60).status, urllib.request.urlopen(r,timeout=60).read().decode())"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
